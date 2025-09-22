@@ -1,12 +1,52 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0; url=" />
-    <title>Redirecting...</title>
-  </head>
-  <body>
-    <p>Перенаправляем вас в Zoom...</p>
-    <p>Если не сработало автоматически, <a href="">нажмите здесь</a>.</p>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Подключение к встрече</title>
+  <style>
+    body {
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    button {
+      font-size: 24px;
+      padding: 20px 40px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <button id="joinBtn">Подключиться к встрече</button>
+
+  <script>
+    async function loadLink() {
+      try {
+        let response = await fetch("link.txt");
+        let zoomLink = await response.text();
+        zoomLink = zoomLink.trim();
+
+        // Автоматическая переадресация
+        window.location.href = zoomLink;
+
+        // Если не сработает — по кнопке
+        document.getElementById("joinBtn").onclick = () => {
+          window.location.href = zoomLink;
+        };
+      } catch (e) {
+        alert("Ошибка загрузки ссылки");
+      }
+    }
+    loadLink();
+  </script>
+</body>
 </html>
